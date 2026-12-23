@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Краткая история времени — Полка</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/books.js"></script>
+    <script defer src="js/shop.js"></script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable fixed-top bg-white" href="#main">К содержанию</a>
+    <header class="fixed-top bg-white border-bottom">
+      <nav class="navbar navbar-expand-lg container" aria-label="Главное меню">
+        <div class="bar w-100">
+          <a class="brand navbar-brand" href="index.html">
+            <svg width="37" height="34" viewBox="0 0 40 36" aria-hidden="true">
+              <path fill="#6444df" d="M1 7Q10 7 18 14V35Q10 29 1 29Z M21 14Q29 7 39 7V29Q29 29 21 35Z" />
+              <path fill="#9c87ff" d="M9 0Q18 2 21 10L19 12Q15 8 9 6Z M23 9Q26 2 33 0V6L23 11Z" />
+            </svg>
+            Полка
+          </a>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li><a class="nav-link" href="index.html">Главная</a></li>
+              <li><a class="nav-link active" aria-current="page" href="catalog.html">Каталог</a></li>
+              <li class="dropdown">
+                <button
+                  class="nav-link dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Жанры
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a href="classic.html" class="dropdown-item">Классика</a></li>
+                  <li><a href="fiction.html" class="dropdown-item">Фантастика</a></li>
+                  <li><a href="detective.html" class="dropdown-item">Детективы</a></li>
+                  <li><a href="science.html" class="dropdown-item">Нон-фикшн</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link" href="popular.html">Популярное</a></li>
+              <li><a class="nav-link" href="faq.html">Вопросы</a></li>
+            </ul>
+          </div>
+          <form role="search" class="search" action="catalog.html">
+            <label for="q" class="visually-hidden">Поиск по названию или автору</label>
+            <input type="search" id="q" name="q" class="form-control" placeholder="Книга или автор" />
+            <button class="btn" aria-label="Найти"><i class="bi bi-search" aria-hidden="true"></i></button>
+          </form>
+          <div class="actions d-flex gap-1">
+            <a href="favorites.html" class="btn round" aria-label="Избранное">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+              <span id="savedCount"></span>
+            </a>
+            <button
+              class="btn round"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#cart"
+              aria-label="Корзина"
+            >
+              <i class="bi bi-bag" aria-hidden="true"></i>
+              <span id="count"></span>
+            </button>
+            <button
+              aria-controls="menu"
+              aria-expanded="false"
+              aria-label="Меню"
+              class="navbar-toggler"
+              data-bs-toggle="collapse"
+              data-bs-target="#menu"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container" id="main" data-book="4">
+      <nav class="small muted mb-3" aria-label="Путь">
+        <a href="index.html">Главная</a>
+        /
+        <a href="catalog.html">Каталог</a>
+        /
+        <a href="science.html">Нон-фикшн</a>
+        / Краткая история времени
+      </nav>
+      <article class="row g-4 g-lg-5">
+        <div class="col-md-5">
+          <div class="cover bg-science">
+            <img src="images/4.jpg" alt="Обложка книги «Краткая история времени»" />
+            <button
+              type="button"
+              class="btn round save"
+              data-heart="4"
+              aria-label="В избранное, Краткая история времени"
+            >
+              <i class="bi bi-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="d-flex gap-3 align-items-center mb-3">
+            <span class="badge rounded-pill">В наличии</span>
+            <a href="#reviews"><span class="rating" data-score="4"></span></a>
+          </div>
+          <h1>Краткая история времени</h1>
+          <p class="fs-5 muted">Стивен Хокинг</p>
+          <div class="d-flex align-items-center gap-3 flex-wrap mb-4">
+            <strong class="fs-3">899 ₽</strong>
+            <button class="btn btn-primary" data-add="4">
+              <i class="bi bi-bag-plus" aria-hidden="true"></i>
+              В корзину
+            </button>
+            <a class="btn btn-outline-secondary" href="order.html?id=4">Купить сразу</a>
+          </div>
+          <h2 class="h4">О книге</h2>
+          <p>
+            Откуда у времени направление и что происходит на границе чёрной дыры? Хокинг проводит читателя от
+            ранних моделей космоса к теории относительности и квантовой физике. Пояснения строятся вокруг
+            мысленных экспериментов.
+          </p>
+          <h2 class="h4">Характеристики</h2>
+          <table class="table">
+            <tbody>
+              <tr>
+                <th scope="row">Автор</th>
+                <td>Стивен Хокинг</td>
+              </tr>
+              <tr>
+                <th scope="row">Жанр</th>
+                <td>Нон-фикшн</td>
+              </tr>
+              <tr>
+                <th scope="row">Первая публикация</th>
+                <td>1988</td>
+              </tr>
+              <tr>
+                <th scope="row">Переплёт</th>
+                <td>Твёрдый</td>
+              </tr>
+              <tr>
+                <th scope="row">Язык</th>
+                <td>Русский</td>
+              </tr>
+              <tr>
+                <th scope="row">Код книги</th>
+                <td>PL-004</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <section id="reviews">
+        <h2 class="mb-4">Отзывы читателей</h2>
+        <div class="row g-4">
+          <div class="col-lg-7" id="comments" aria-live="polite"></div>
+          <div class="col-lg-5">
+            <form class="card p-4" id="review">
+              <h3 class="h5">Оставить отзыв</h3>
+              <label for="reader">Имя</label>
+              <input class="form-control mb-2" name="reader" id="reader" maxlength="40" required />
+              <label for="stars">Ваша оценка</label>
+              <select class="form-select mb-2" name="stars" id="stars" required>
+                <option value="">Выберите оценку</option>
+                <option value="5">5 — ★★★★★</option>
+                <option value="4">4 — ★★★★</option>
+                <option value="3">3 — ★★★</option>
+                <option value="2">2 — ★★</option>
+                <option value="1">1 — ★</option>
+              </select>
+              <label for="opinion">Текст отзыва</label>
+              <textarea
+                class="form-control mb-3"
+                id="opinion"
+                name="opinion"
+                rows="3"
+                required
+                maxlength="700"
+              ></textarea>
+              <button class="btn btn-primary">Добавить отзыв</button>
+              <small class="muted mt-2">Отзыв сохраняется в вашем браузере.</small>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <h2>В этом жанре</h2>
+          <a href="science.html">
+            Все книги
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="row g-4" id="cards">
+          <div class="col-12 col-sm-6 col-lg-4 book" data-id="22">
+            <article class="card border-0 h-100">
+              <div class="shelf bg-science">
+                <button
+                  type="button"
+                  class="btn round save"
+                  data-heart="22"
+                  aria-label="В избранное, Атомные привычки"
+                >
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <a href="product-22.html">
+                  <img src="images/22.jpg" alt="Обложка книги «Атомные привычки»" />
+                </a>
+                <span class="badge rounded-pill">Хит</span>
+              </div>
+              <div class="card-body d-flex flex-column px-0 pb-0">
+                <div class="d-flex justify-content-between small mb-2">
+                  <a class="muted" href="science.html">Нон-фикшн</a>
+                  <span class="rating" data-score="22"></span>
+                </div>
+                <h3 class="h5"><a href="product-22.html">Атомные привычки</a></h3>
+                <p class="muted small">Джеймс Клир</p>
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <strong class="fs-5">999 ₽</strong>
+                  <button class="btn btn-primary" data-add="22">
+                    <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                    В корзину
+                  </button>
+                </div>
+                <a class="btn btn-outline-secondary mt-2" href="product-22.html">Подробнее</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 book" data-id="15">
+            <article class="card border-0 h-100">
+              <div class="shelf bg-science">
+                <button
+                  type="button"
+                  class="btn round save"
+                  data-heart="15"
+                  aria-label="В избранное, Sapiens. Краткая история человечества"
+                >
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <a href="product-15.html">
+                  <img src="images/15.jpg" alt="Обложка книги «Sapiens. Краткая история человечества»" />
+                </a>
+              </div>
+              <div class="card-body d-flex flex-column px-0 pb-0">
+                <div class="d-flex justify-content-between small mb-2">
+                  <a class="muted" href="science.html">Нон-фикшн</a>
+                  <span class="rating" data-score="15"></span>
+                </div>
+                <h3 class="h5"><a href="product-15.html">Sapiens. Краткая история человечества</a></h3>
+                <p class="muted small">Юваль Ной Харари</p>
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <strong class="fs-5">1 190 ₽</strong>
+                  <button class="btn btn-primary" data-add="15">
+                    <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                    В корзину
+                  </button>
+                </div>
+                <a class="btn btn-outline-secondary mt-2" href="product-15.html">Подробнее</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 book" data-id="16">
+            <article class="card border-0 h-100">
+              <div class="shelf bg-science">
+                <button
+                  type="button"
+                  class="btn round save"
+                  data-heart="16"
+                  aria-label="В избранное, Думай медленно… Решай быстро"
+                >
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <a href="product-16.html">
+                  <img src="images/16.jpg" alt="Обложка книги «Думай медленно… Решай быстро»" />
+                </a>
+              </div>
+              <div class="card-body d-flex flex-column px-0 pb-0">
+                <div class="d-flex justify-content-between small mb-2">
+                  <a class="muted" href="science.html">Нон-фикшн</a>
+                  <span class="rating" data-score="16"></span>
+                </div>
+                <h3 class="h5"><a href="product-16.html">Думай медленно… Решай быстро</a></h3>
+                <p class="muted small">Даниэль Канеман</p>
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <strong class="fs-5">1 050 ₽</strong>
+                  <button class="btn btn-primary" data-add="16">
+                    <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                    В корзину
+                  </button>
+                </div>
+                <a class="btn btn-outline-secondary mt-2" href="product-16.html">Подробнее</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2 class="mb-4">Часто задаваемые вопросы</h2>
+        <div class="accordion" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#a0"
+                aria-expanded="false"
+                aria-controls="a0"
+              >
+                Как выбрать книгу?
+              </button>
+            </h3>
+            <div id="a0" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">
+                Откройте каталог и укажите жанр, переплёт и максимальную цену. В строке поиска можно ввести
+                часть названия или фамилии автора. Нажмите «Подробнее», чтобы прочитать описание и отзывы.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#a1"
+                aria-expanded="false"
+                aria-controls="a1"
+              >
+                Как заказать несколько книг?
+              </button>
+            </h3>
+            <div id="a1" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">
+                Добавьте книги в корзину. Кнопками «+» и «−» измените количество экземпляров, затем нажмите
+                «Оформить». Перед отправкой проверьте состав заявки.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#a2"
+                aria-expanded="false"
+                aria-controls="a2"
+              >
+                Сколько стоит доставка?
+              </button>
+            </h3>
+            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">
+                В учебном магазине самовывоз бесплатный, доставка курьером стоит 250 ₽ за весь заказ. Выберите
+                способ получения в форме, и сумма обновится.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#a3"
+                aria-expanded="false"
+                aria-controls="a3"
+              >
+                Нужно ли оплачивать заказ на сайте?
+              </button>
+            </h3>
+            <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">
+                Нет. Сайт работает в демонстрационном режиме. Форма проверяет поля и показывает подтверждение
+                в браузере. Платёж не проводится, данные никуда не отправляются.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#a4"
+                aria-expanded="false"
+                aria-controls="a4"
+              >
+                Как поставить оценку и оставить отзыв?
+              </button>
+            </h3>
+            <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">
+                На странице книги укажите имя, выберите от одной до пяти звёзд и напишите отзыв. Средняя
+                оценка пересчитается сразу. Добавленные отзывы видны только в вашем браузере.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-top mt-5 py-4">
+      <div class="container d-flex align-items-center gap-3 flex-wrap">
+        <a class="brand navbar-brand" href="index.html">
+          <svg width="37" height="34" viewBox="0 0 40 36" aria-hidden="true">
+            <path fill="#6444df" d="M1 7Q10 7 18 14V35Q10 29 1 29Z M21 14Q29 7 39 7V29Q29 29 21 35Z" />
+            <path fill="#9c87ff" d="M9 0Q18 2 21 10L19 12Q15 8 9 6Z M23 9Q26 2 33 0V6L23 11Z" />
+          </svg>
+          Полка
+        </a>
+        <a href="catalog.html">Каталог</a>
+        <a href="order.html">Заявка</a>
+        <a href="faq.html">Частые вопросы</a>
+        <span class="ms-auto muted small">Учебный магазин · 2026</span>
+      </div>
+    </footer>
+    <div class="modal fade" id="cart" tabindex="-1" aria-labelledby="cartLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="h4 modal-title" id="cartLabel">Корзина</h2>
+            <button class="btn-close" aria-label="Закрыть" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="basket"></div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Продолжить выбор</button>
+            <a id="checkout" href="order.html?cart=1" class="btn btn-primary">Оформить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

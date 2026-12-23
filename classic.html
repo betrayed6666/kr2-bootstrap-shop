@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Классика — Полка</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/books.js"></script>
+    <script defer src="js/shop.js"></script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable fixed-top bg-white" href="#main">К содержанию</a>
+    <header class="fixed-top bg-white border-bottom">
+      <nav class="navbar navbar-expand-lg container" aria-label="Главное меню">
+        <div class="bar w-100">
+          <a class="brand navbar-brand" href="index.html">
+            <svg width="37" height="34" viewBox="0 0 40 36" aria-hidden="true">
+              <path fill="#6444df" d="M1 7Q10 7 18 14V35Q10 29 1 29Z M21 14Q29 7 39 7V29Q29 29 21 35Z" />
+              <path fill="#9c87ff" d="M9 0Q18 2 21 10L19 12Q15 8 9 6Z M23 9Q26 2 33 0V6L23 11Z" />
+            </svg>
+            Полка
+          </a>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li><a class="nav-link" href="index.html">Главная</a></li>
+              <li><a class="nav-link" href="catalog.html">Каталог</a></li>
+              <li class="dropdown">
+                <button
+                  class="nav-link dropdown-toggle active"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Жанры
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a href="classic.html" class="dropdown-item">Классика</a></li>
+                  <li><a href="fiction.html" class="dropdown-item">Фантастика</a></li>
+                  <li><a href="detective.html" class="dropdown-item">Детективы</a></li>
+                  <li><a href="science.html" class="dropdown-item">Нон-фикшн</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link" href="popular.html">Популярное</a></li>
+              <li><a class="nav-link" href="faq.html">Вопросы</a></li>
+            </ul>
+          </div>
+          <form role="search" class="search" action="catalog.html">
+            <label for="q" class="visually-hidden">Поиск по названию или автору</label>
+            <input type="search" id="q" name="q" class="form-control" placeholder="Книга или автор" />
+            <button class="btn" aria-label="Найти"><i class="bi bi-search" aria-hidden="true"></i></button>
+          </form>
+          <div class="actions d-flex gap-1">
+            <a href="favorites.html" class="btn round" aria-label="Избранное">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+              <span id="savedCount"></span>
+            </a>
+            <button
+              class="btn round"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#cart"
+              aria-label="Корзина"
+            >
+              <i class="bi bi-bag" aria-hidden="true"></i>
+              <span id="count"></span>
+            </button>
+            <button
+              aria-controls="menu"
+              aria-expanded="false"
+              aria-label="Меню"
+              class="navbar-toggler"
+              data-bs-toggle="collapse"
+              data-bs-target="#menu"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container" id="main" data-list="classic">
+      <nav class="small muted mb-3" aria-label="Путь">
+        <a href="index.html">Главная</a>
+        / Классика
+      </nav>
+      <div class="section-title">
+        <h1>Классика</h1>
+        <select aria-label="Сортировка" class="form-select w-auto" id="sort">
+          <option value="">По умолчанию</option>
+          <option value="up">Сначала дешевле</option>
+          <option value="down">Сначала дороже</option>
+          <option value="rate">По рейтингу</option>
+        </select>
+      </div>
+      <div class="row g-4">
+        <aside class="col-lg-3 filter-wrap">
+          <div class="filters border rounded-4 p-3">
+            <button
+              class="btn d-lg-none w-100"
+              data-bs-toggle="collapse"
+              data-bs-target="#filter"
+              aria-expanded="false"
+            >
+              <i class="bi bi-sliders" aria-hidden="true"></i>
+              Фильтры
+            </button>
+            <form id="filter" class="collapse d-lg-block">
+              <h2 class="h5 d-none d-lg-block">Фильтры</h2>
+              <label for="text">Книга или автор</label>
+              <input class="form-control" type="search" id="text" />
+              <a class="d-block mt-3" href="catalog.html">Все жанры →</a>
+              <label for="limit">
+                Цена до
+                <output id="money"></output>
+              </label>
+              <input class="form-range" type="range" min="400" max="1300" step="10" value="1300" id="limit" />
+              <label for="binding">Переплёт</label>
+              <select class="form-select" id="binding">
+                <option value="">Любой</option>
+                <option>Мягкий</option>
+                <option>Твёрдый</option>
+              </select>
+              <div class="form-check mt-3">
+                <input type="checkbox" class="form-check-input" id="top" />
+                <label class="form-check-label" for="top">Рейтинг от 4,5</label>
+              </div>
+              <button type="reset" class="btn btn-outline-secondary mt-3 w-100">Сбросить фильтры</button>
+            </form>
+          </div>
+        </aside>
+        <div class="col-lg-9">
+          <p id="results" class="muted" aria-live="polite"></p>
+          <div class="row g-4" id="cards">
+            <div class="col-12 col-sm-6 col-lg-4 book" data-id="8">
+              <article class="card border-0 h-100">
+                <div class="shelf bg-classic">
+                  <button type="button" class="btn round save" data-heart="8" aria-label="В избранное, 1984">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+                  <a href="product.html"><img src="images/8.jpg" alt="Обложка книги «1984»" /></a>
+                  <span class="badge rounded-pill">Хит</span>
+                </div>
+                <div class="card-body d-flex flex-column px-0 pb-0">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <a class="muted" href="classic.html">Классика</a>
+                    <span class="rating" data-score="8"></span>
+                  </div>
+                  <h3 class="h5"><a href="product.html">1984</a></h3>
+                  <p class="muted small">Джордж Оруэлл</p>
+                  <div class="d-flex align-items-center justify-content-between mt-auto">
+                    <strong class="fs-5">549 ₽</strong>
+                    <button class="btn btn-primary" data-add="8">
+                      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                      В корзину
+                    </button>
+                  </div>
+                  <a class="btn btn-outline-secondary mt-2" href="product.html">Подробнее</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4 book" data-id="7">
+              <article class="card border-0 h-100">
+                <div class="shelf bg-classic">
+                  <button
+                    type="button"
+                    class="btn round save"
+                    data-heart="7"
+                    aria-label="В избранное, Великий Гэтсби"
+                  >
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+                  <a href="product-7.html"><img src="images/7.jpg" alt="Обложка книги «Великий Гэтсби»" /></a>
+                  <span class="badge rounded-pill">Хит</span>
+                </div>
+                <div class="card-body d-flex flex-column px-0 pb-0">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <a class="muted" href="classic.html">Классика</a>
+                    <span class="rating" data-score="7"></span>
+                  </div>
+                  <h3 class="h5"><a href="product-7.html">Великий Гэтсби</a></h3>
+                  <p class="muted small">Фрэнсис Скотт Фицджеральд</p>
+                  <div class="d-flex align-items-center justify-content-between mt-auto">
+                    <strong class="fs-5">590 ₽</strong>
+                    <button class="btn btn-primary" data-add="7">
+                      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                      В корзину
+                    </button>
+                  </div>
+                  <a class="btn btn-outline-secondary mt-2" href="product-7.html">Подробнее</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4 book" data-id="1">
+              <article class="card border-0 h-100">
+                <div class="shelf bg-classic">
+                  <button
+                    type="button"
+                    class="btn round save"
+                    data-heart="1"
+                    aria-label="В избранное, Мастер и Маргарита"
+                  >
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+                  <a href="product-1.html">
+                    <img src="images/1.jpg" alt="Обложка книги «Мастер и Маргарита»" />
+                  </a>
+                </div>
+                <div class="card-body d-flex flex-column px-0 pb-0">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <a class="muted" href="classic.html">Классика</a>
+                    <span class="rating" data-score="1"></span>
+                  </div>
+                  <h3 class="h5"><a href="product-1.html">Мастер и Маргарита</a></h3>
+                  <p class="muted small">Михаил Булгаков</p>
+                  <div class="d-flex align-items-center justify-content-between mt-auto">
+                    <strong class="fs-5">650 ₽</strong>
+                    <button class="btn btn-primary" data-add="1">
+                      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                      В корзину
+                    </button>
+                  </div>
+                  <a class="btn btn-outline-secondary mt-2" href="product-1.html">Подробнее</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4 book" data-id="5">
+              <article class="card border-0 h-100">
+                <div class="shelf bg-classic">
+                  <button
+                    type="button"
+                    class="btn round save"
+                    data-heart="5"
+                    aria-label="В избранное, Гордость и предубеждение"
+                  >
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+                  <a href="product-5.html">
+                    <img src="images/5.jpg" alt="Обложка книги «Гордость и предубеждение»" />
+                  </a>
+                </div>
+                <div class="card-body d-flex flex-column px-0 pb-0">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <a class="muted" href="classic.html">Классика</a>
+                    <span class="rating" data-score="5"></span>
+                  </div>
+                  <h3 class="h5"><a href="product-5.html">Гордость и предубеждение</a></h3>
+                  <p class="muted small">Джейн Остин</p>
+                  <div class="d-flex align-items-center justify-content-between mt-auto">
+                    <strong class="fs-5">620 ₽</strong>
+                    <button class="btn btn-primary" data-add="5">
+                      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+                      В корзину
+                    </button>
+                  </div>
+                  <a class="btn btn-outline-secondary mt-2" href="product-5.html">Подробнее</a>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="alert alert-light border mt-3" id="empty" hidden>
+            Книг нет. Измените фильтры или
+            <a href="catalog.html">перейдите в каталог</a>
+            .
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="border-top mt-5 py-4">
+      <div class="container d-flex align-items-center gap-3 flex-wrap">
+        <a class="brand navbar-brand" href="index.html">
+          <svg width="37" height="34" viewBox="0 0 40 36" aria-hidden="true">
+            <path fill="#6444df" d="M1 7Q10 7 18 14V35Q10 29 1 29Z M21 14Q29 7 39 7V29Q29 29 21 35Z" />
+            <path fill="#9c87ff" d="M9 0Q18 2 21 10L19 12Q15 8 9 6Z M23 9Q26 2 33 0V6L23 11Z" />
+          </svg>
+          Полка
+        </a>
+        <a href="catalog.html">Каталог</a>
+        <a href="order.html">Заявка</a>
+        <a href="faq.html">Частые вопросы</a>
+        <span class="ms-auto muted small">Учебный магазин · 2026</span>
+      </div>
+    </footer>
+    <div class="modal fade" id="cart" tabindex="-1" aria-labelledby="cartLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="h4 modal-title" id="cartLabel">Корзина</h2>
+            <button class="btn-close" aria-label="Закрыть" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="basket"></div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Продолжить выбор</button>
+            <a id="checkout" href="order.html?cart=1" class="btn btn-primary">Оформить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
